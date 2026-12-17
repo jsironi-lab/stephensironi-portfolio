@@ -39,6 +39,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
         <link rel="stylesheet" href="css/site.css">
     <link rel="stylesheet" href="css/inner.css">
+    <link rel="stylesheet" href="css/lightbox.css">
     <style>
 
         body {
@@ -461,7 +462,7 @@
 
     <!-- Lightbox -->
     <div class="lightbox" id="lightbox">
-        <button class="close-lightbox" onclick="closeLightbox()">&times;</button>
+        <button class="close-lightbox" type="button">&times;</button>
         <div class="lightbox-content">
             <img src="" alt="" class="lightbox-image" id="lightboxImage">
             <div class="lightbox-info">
@@ -476,6 +477,7 @@
         </div>
     </div>
 
+    <script src="js/lightbox.js"></script>
     <script>
         const paintings = [
             {title: "Midday Crossing", folder: "everyday", filename: "midday-crossing.jpg", medium: "Acrylic on Canvas", size: "n/a", location: "Boston, MA", price: "300", description: "Pedestrians cross a downtown Boston intersection during the middle of the day. Figures move in multiple directions as storefronts, street signs, and passing traffic frame the scene.", availability: "yes"},
@@ -527,50 +529,10 @@
             const item = document.createElement('div');
             item.className = 'painting-item';
             item.innerHTML = `<img loading="lazy" src="images/paintings/${painting.folder}/${painting.filename}" alt="${painting.title}"><div class="painting-caption"><div class="title">${painting.title}</div><div class="medium">${painting.medium}</div></div>`;
-            item.onclick = () => openLightbox(index);
             gallery.appendChild(item);
         });
 
-        // Lightbox functions
-        function openLightbox(index) {
-            const painting = paintings[index];
-            document.getElementById('lightboxImage').src = `images/paintings/${painting.folder}/${painting.filename}`;
-            document.getElementById('lightboxImage').alt = painting.title;
-            document.getElementById('lightboxTitle').textContent = painting.title;
-            document.getElementById('lightboxMedium').textContent = painting.medium;
-            const sizeEl = document.getElementById('lightboxSize');
-            if (painting.size && painting.size !== 'n/a') {
-                sizeEl.textContent = painting.size;
-                sizeEl.style.display = '';
-            } else {
-                sizeEl.style.display = 'none';
-            }
-            document.getElementById('lightboxLocation').textContent = painting.location;
-            document.getElementById('lightboxDescription').textContent = painting.description;
-            if (painting.availability === 'yes') {
-                document.getElementById('orderButton').href = `contact.html?painting=${encodeURIComponent(painting.title)}`;
-                document.getElementById('orderButton').style.display = 'inline-block';
-                document.getElementById('unavailableBadge').style.display = 'none';
-            } else {
-                document.getElementById('orderButton').style.display = 'none';
-                document.getElementById('unavailableBadge').style.display = 'inline-block';
-            }
-            document.getElementById('lightbox').classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeLightbox() {
-            document.getElementById('lightbox').classList.remove('active');
-            document.body.style.overflow = 'auto';
-        }
-
-        document.getElementById('lightbox').addEventListener('click', function(e) {
-            if (e.target === this) closeLightbox();
-        });
-
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') closeLightbox();
-        });
+        initLightbox(paintings);
 
 
 
