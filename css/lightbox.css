@@ -1,0 +1,23 @@
+/* Lightbox browsing controls (all three gallery pages, with js/lightbox.js) */
+.lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; font-weight: 300; color: #fff; background: rgba(0, 0, 0, 0.6); border: none; cursor: pointer; transition: background 0.3s ease; }
+.lightbox-nav:hover { background: rgba(0, 0, 0, 0.85); }
+.lightbox-nav.prev { left: 2rem; }
+.lightbox-nav.next { right: 2rem; }
+.lightbox-counter { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); font-family: 'Work Sans', sans-serif; font-size: 0.8rem; font-weight: 300; letter-spacing: 1px; color: rgba(0, 0, 0, 0.45); }
+
+/* Visible keyboard focus on paintings and lightbox controls */
+.painting-item:focus-visible { outline: 2px solid #000; outline-offset: 6px; }
+.lightbox button:focus-visible, .lightbox a:focus-visible { outline: 2px solid #000; outline-offset: 3px; }
+.lightbox-nav:focus-visible { outline-color: #000; }
+
+@media (max-width: 768px) {
+    /* Selectors here are made a little stronger than the inline page styles on everyday.html */
+    /* The info panel can be taller than a phone screen: scroll the painting and text
+       above a fixed bar of browse controls, so the controls never cover the text */
+    div.lightbox { height: 100dvh; align-items: flex-start; }
+    .lightbox .lightbox-content { max-height: calc(100dvh - 4.75rem); overflow-y: auto; }
+    .lightbox-nav { top: auto; bottom: 0.9rem; transform: none; width: 44px; height: 44px; z-index: 1; }
+    .lightbox-nav.prev { left: 1.5rem; }
+    .lightbox-nav.next { right: 1.5rem; }
+    .lightbox-counter { bottom: 0; left: 0; right: 0; transform: none; height: 4.75rem; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.96); border-top: 1px solid rgba(0, 0, 0, 0.08); }
+}
